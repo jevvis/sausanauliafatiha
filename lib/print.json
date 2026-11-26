@@ -1,0 +1,74 @@
+{
+  "namaBerkas": "Portofolio-Sausan-Aulia-Fatiha",
+  "namaBaris": [
+    "Sausan",
+    "Aulia Fatiha"
+  ],
+  "gelar": "S.Tr.Keb., Bdn",
+  "namaLengkap": "Sausan Aulia Fatiha, S.Tr.Keb., Bdn",
+  "tahun": "2026",
+  "email": "sausanaulia30@gmail.com",
+  "telepon": "+62 812-1532-5955",
+  "linkedin": "linkedin.com/in/sausan-aulia-fatiha",
+  "kota": "Sukoharjo, Jawa Tengah",
+  "angka": {
+    "ipk": "4.00",
+    "medal": "3.76",
+    "org": "9",
+    "toefl": "5"
+  },
+  "pendidikan": [
+    [
+      "edu-1-1",
+      "edu-1-2"
+    ],
+    [
+      "edu-2-1",
+      "edu-2-2"
+    ]
+  ],
+  "praktik": [
+    3,
+    4,
+    2,
+    2,
+    2,
+    1,
+    4,
+    3,
+    2
+  ],
+  "halamanPraktik": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      9
+    ]
+  ],
+  "organisasi": [
+    3,
+    4
+  ],
+  "prestasi": [
+    2,
+    0
+  ],
+  "sertifikatGambar": 4,
+  "sertifikat": 6,
+  "kemampuanPersonal": 6,
+  "bidangPraktik": 3
+}
