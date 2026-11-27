@@ -7,7 +7,7 @@ import cfg from '@/lib/print.json'
 /**
  * Versi PDF (halaman /cetak). Berkas PDF dibuat dari halaman ini dengan `npm run pdf`,
  * lalu diunduh lewat tombol "PDF" di header. Situs utama tidak memuat komponen ini.
- * 15 halaman A4 lanskap: gelap, hijau, dan terang bergantian; huruf Oswald raksasa; motif gelombang.
+ * 16 halaman A4 lanskap: gelap, hijau, dan terang bergantian; huruf Oswald raksasa; motif gelombang.
  * Teks dari kamus yang sama dengan situs; nama, kontak, angka, dan jumlah foto dari lib/print.json.
  */
 const INK = '#0a0a0a'
@@ -21,7 +21,7 @@ const MUTED = '#5c5c5c'
 const OSW = 'var(--font-oswald), Impact, sans-serif'
 const GREEN_BG = `linear-gradient(160deg, ${EMD} 0%, ${EMX} 100%)`
 
-const TOTAL = 4 + cfg.halamanPraktik.length + 6
+const TOTAL = 4 + cfg.halamanPraktik.length + 7
 const PH = '209.6mm' // tinggi halaman
 
 const list = (n: number) => Array.from({ length: n }, (_, k) => k + 1)
@@ -51,7 +51,7 @@ function Page({ n, tone, foot, children }: { n: number; tone: Tone; foot?: strin
         {children}
       </div>
       <footer className="pd-foot" style={{ color: footer, borderColor: footer, zIndex: 5 }}>
-        <span>{cfg.namaLengkap.toUpperCase()}</span>
+        <span>{cfg.namaLengkap.split(',')[0].toUpperCase()}, {cfg.gelar}</span>
         <span>{String(n).padStart(2, '0')} / {TOTAL}</span>
       </footer>
     </section>
@@ -210,9 +210,11 @@ export default function PrintDocument() {
                 ))}
               </div>
             </div>
-            <div style={{ background: INK, color: '#fff', borderRadius: 99, padding: '3mm 6mm', display: 'flex', gap: '5mm', alignItems: 'center' }}>
-              <p style={{ fontSize: 7, letterSpacing: '0.2em', fontWeight: 800, color: EMB, width: '20mm' }}>{t('about.current.label')}</p>
-              {list(3).map((i) => <p key={i} style={{ fontSize: '8.4pt', lineHeight: 1.3, flex: 1 }}><b>{t(`about.current.${i}.title`)}</b></p>)}
+            <div style={{ background: INK, color: '#fff', borderRadius: '5mm', padding: '4mm 6mm' }}>
+              <p style={{ fontSize: 7, letterSpacing: '0.2em', fontWeight: 800, color: EMB }}>{t('about.current.label')}</p>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2mm 6mm', marginTop: 5 }}>
+                {list(4).map((i) => <p key={i} style={{ fontSize: '8.6pt', lineHeight: 1.3 }}><b>{t(`about.current.${i}.title`)}</b></p>)}
+              </div>
             </div>
           </div>
         </div>
@@ -267,7 +269,7 @@ export default function PrintDocument() {
                       </div>
                       <h3 style={{ fontFamily: OSW, fontSize: single ? '24pt' : '17pt', fontWeight: 700, lineHeight: 1.1, textTransform: 'uppercase', marginTop: 4 }}>{t(`work.${i}.inst`)}</h3>
                       <p style={{ fontSize: single ? '10pt' : '8.4pt', fontWeight: 700, color: dark ? '#a7f3d0' : MUTED, marginTop: 2, lineHeight: 1.35 }}>{t(`work.${i}.sub`)} · {t(`work.${i}.loc`)}</p>
-                      <Bullets text={t(`work.${i}.desc`)} size={single ? '11pt' : '8.2pt'} color={dark ? '#ecfdf5' : '#222'} />
+                      <Bullets text={t(`work.${i}.desc`)} size={single ? '11.4pt' : '9.4pt'} color={dark ? '#ecfdf5' : '#222'} />
                       <p style={{ fontSize: single ? '9pt' : '7.6pt', fontWeight: 700, color: dark ? EMB : G, marginTop: 5, lineHeight: 1.5 }}>{parts(t(`work.${i}.tags`)).join('  ·  ')}</p>
                     </div>
                   )
@@ -390,20 +392,36 @@ export default function PrintDocument() {
         </div>
       </Page>
 
-      {/* 13. Kemampuan & bidang praktik */}
-      <Page n={orgPage + 4} tone="paper">
+      {/* Kemampuan teknis */}
+      <Page n={orgPage + 4} tone="dark">
+        <div style={{ position: 'relative' }}>
+          <Head tone="dark" label={t('skills.label')} title={t('skills.title')} sub={t('skills.desc')} />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8mm', marginTop: '10mm' }}>
+            {list(3).map((i) => (
+              <div key={i} style={{ background: i === 2 ? GREEN_BG : '#151515', border: `0.4mm solid ${EM}`, borderRadius: '6mm', padding: '7mm', minHeight: '126mm' }}>
+                <Outline size="34pt" color={EMB}>{String(i).padStart(2, '0')}</Outline>
+                <h3 style={{ fontFamily: OSW, fontSize: '15pt', fontWeight: 700, lineHeight: 1.15, textTransform: 'uppercase', marginTop: 8, minHeight: '13mm' }}>{t(`skills.card${i}.tag`)}</h3>
+                <p style={{ fontSize: '9.4pt', lineHeight: 1.52, marginTop: 6, color: '#d4d4d4', minHeight: '27mm' }}>{t(`skills.card${i}.desc`)}</p>
+                <ul style={{ marginTop: 8, paddingLeft: 12, fontSize: '10pt', lineHeight: 1.45, listStyle: 'square', fontWeight: 700 }}>
+                  {parts(t(`skills.card${i}.tags`)).map((x) => <li key={x} style={{ marginBottom: 5 }}>{x}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: '9pt', fontWeight: 700, color: EMB, marginTop: '7mm' }}>{t('skills.software')}</p>
+        </div>
+      </Page>
+
+      {/* Kemampuan personal & bidang praktik */}
+      <Page n={orgPage + 5} tone="paper">
         <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: '122mm 1fr', gap: '12mm', height: '100%' }}>
           <div style={{ background: INK, color: '#fff', borderRadius: '6mm', padding: '9mm' }}>
-            <Label c={EMB}>{t('skills.label')}</Label>
-            <Title>{t('skills.title')}</Title>
-            <p style={{ fontSize: '12.5pt', lineHeight: 1.5, marginTop: 10, fontWeight: 600, color: '#f0f0f0' }}>{t('skills.desc')}</p>
-            {list(2).map((i) => (
-              <div key={i} style={{ marginTop: '9mm' }}>
-                <p style={{ fontSize: 8.2, letterSpacing: '0.18em', fontWeight: 800, color: EMB }}>{t(`skills.card${i}.tag`)}</p>
-                <p style={{ fontSize: '10.4pt', lineHeight: 1.5, marginTop: 6, color: '#bdbdbd' }}>{t(`skills.card${i}.desc`)}</p>
-                <p style={{ fontSize: '10.2pt', lineHeight: 1.75, marginTop: 7, fontWeight: 700 }}>
-                  {parts(t(`skills.card${i}.tags`)).map((s, k) => <span key={s}>{k ? <span style={{ color: EM }}>  /  </span> : null}{s}</span>)}
-                </p>
+            <Label c={EMB}>{t('personal.hard.label')}</Label>
+            <Title>{t('personal.hard.title')}</Title>
+            {list(cfg.bidangPraktik).map((i) => (
+              <div key={i} style={{ marginTop: '11mm', borderTop: `0.5mm solid ${EM}`, paddingTop: '5mm' }}>
+                <p style={{ fontFamily: OSW, fontSize: '16pt', fontWeight: 700, textTransform: 'uppercase', lineHeight: 1.18 }}>{t(`personal.sw.${i}.n`)}</p>
+                <p style={{ fontSize: '10pt', lineHeight: 1.5, color: '#d4d4d4', marginTop: 5 }}>{t(`personal.sw.${i}.d`)}</p>
               </div>
             ))}
           </div>
@@ -416,15 +434,6 @@ export default function PrintDocument() {
                   <Outline size="28pt" color={EM} style={{ position: 'absolute', right: 0, top: '-2mm' }}>{String(i).padStart(2, '0')}</Outline>
                   <p style={{ fontSize: '11pt', fontWeight: 800, lineHeight: 1.2, maxWidth: '46mm', minHeight: '11mm' }}>{t(`personal.soft.${i}.t`)}</p>
                   <p style={{ fontSize: '8.6pt', lineHeight: 1.46, color: '#333', borderTop: `2px solid ${EM}`, paddingTop: 3 }}>{t(`personal.soft.${i}.d`)}</p>
-                </div>
-              ))}
-            </div>
-            <div style={{ marginTop: '8mm', background: EM, color: INK, borderRadius: '5mm', padding: '5mm 7mm' }}>
-              <p style={{ fontSize: 7, letterSpacing: '0.2em', fontWeight: 800 }}>{t('personal.hard.label')}</p>
-              {list(cfg.bidangPraktik).map((i) => (
-                <div key={i} style={{ marginTop: 6 }}>
-                  <p style={{ fontFamily: OSW, fontSize: '12.5pt', fontWeight: 700, textTransform: 'uppercase', lineHeight: 1.15 }}>{t(`personal.sw.${i}.n`)}</p>
-                  <p style={{ fontSize: '8.2pt', fontWeight: 600, marginTop: 1 }}>{t(`personal.sw.${i}.d`)}</p>
                 </div>
               ))}
             </div>

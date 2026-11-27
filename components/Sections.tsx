@@ -442,20 +442,20 @@ export function SkillsSection() {
         </svg>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
-        
-        {/* Left Side: Title & Icons */}
-        <div className="lg:col-span-4 flex flex-col justify-center">
-          <p className="text-[10px] tracking-[0.3em] uppercase text-[var(--muted)] mb-4 font-semibold">{t('skills.label')}</p>
-          <h2 className="text-5xl md:text-6xl font-bold mb-6 tracking-tight">
-            <TypewriterTitle text={t('skills.title')} />
-          </h2>
-          <p className="text-[var(--muted)] text-sm leading-relaxed mb-10 max-w-sm">
-            <span className="text-emerald-500 font-medium">{t('skills.desc').split(' ')[0]}</span>{' '}
-            {t('skills.desc').split(' ').slice(1).join(' ')}
-          </p>
-          
-          <div className="grid grid-cols-4 gap-3 max-w-[240px]">
+      <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+          <div>
+            <p className="text-[10px] tracking-[0.3em] uppercase text-[var(--muted)] mb-4 font-semibold">{t('skills.label')}</p>
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-5 tracking-tight">
+              <TypewriterTitle text={t('skills.title')} />
+            </h2>
+            <p className="text-[var(--muted)] text-sm leading-relaxed max-w-md">
+              <span className="text-emerald-500 font-medium">{t('skills.desc').split(' ')[0]}</span>{' '}
+              {t('skills.desc').split(' ').slice(1).join(' ')}
+            </p>
+            <p className="text-[var(--muted)] text-xs font-semibold mt-3">{t('skills.software')}</p>
+          </div>
+          <div className="grid grid-cols-4 gap-3 w-full max-w-[240px] shrink-0">
             {techIcons.map((tech) => (
               <div
                 key={tech.id}
@@ -468,55 +468,28 @@ export function SkillsSection() {
           </div>
         </div>
 
-        {/* Right Side: 2 Cards */}
-        <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          {/* Card 1 */}
-          <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 md:p-10 flex flex-col hover:border-[var(--muted)] transition-colors">
-            <div className="flex justify-between items-start mb-10">
-              <span className="text-5xl md:text-6xl font-light text-[var(--muted)]">01</span>
-              <span className="text-right text-[10px] tracking-[0.2em] uppercase max-w-[140px] text-[var(--muted)] font-semibold leading-relaxed">{t('skills.card1.tag')}</span>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {[1, 2, 3].map((n) => (
+            <div key={n} className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-7 md:p-8 flex flex-col hover:border-[var(--muted)] transition-colors">
+              <div className="flex justify-between items-start gap-4 mb-7">
+                <span className="text-5xl font-light text-[var(--muted)]">0{n}</span>
+                <span className="text-right text-[10px] tracking-[0.2em] uppercase max-w-[170px] text-[var(--muted)] font-semibold leading-relaxed">{t(`skills.card${n}.tag`)}</span>
+              </div>
+              <div className="w-14 h-14 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-center mb-6 shrink-0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--foreground)]">
+                  {n === 1 ? <path d="M22 12h-4l-3 9L9 3l-3 9H2" /> : n === 2 ? <path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6" /> : <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v7M8.5 11.5h7" />}
+                </svg>
+              </div>
+              <p className="text-[var(--muted)] text-sm leading-loose mb-8 grow">{t(`skills.card${n}.desc`)}</p>
+              <ul className="flex flex-col gap-2">
+                {t(`skills.card${n}.tags`).split('|').map((badge) => (
+                  <li key={badge} className="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[11px] font-medium text-[var(--foreground)] opacity-90 leading-snug">
+                    {badge}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-center mb-8 shrink-0">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--foreground)]">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-              </svg>
-            </div>
-            <p className="text-[var(--muted)] text-sm leading-loose mb-10 grow">
-              {t('skills.card1.desc')}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {t('skills.card1.tags').split('|').map(badge => (
-                <span key={badge} className="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[10px] font-medium text-[var(--muted)] whitespace-nowrap">
-                  {badge}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Card 2 */}
-          <div className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-3xl p-8 md:p-10 flex flex-col hover:border-[var(--muted)] transition-colors">
-            <div className="flex justify-between items-start mb-10">
-              <span className="text-5xl md:text-6xl font-light text-[var(--muted)]">02</span>
-              <span className="text-right text-[10px] tracking-[0.2em] uppercase max-w-[140px] text-[var(--muted)] font-semibold leading-relaxed">{t('skills.card2.tag')}</span>
-            </div>
-            <div className="w-14 h-14 rounded-2xl bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-center mb-8 shrink-0">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--foreground)]">
-                <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
-              </svg>
-            </div>
-            <p className="text-[var(--muted)] text-sm leading-loose mb-10 grow">
-              {t('skills.card2.desc')}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {t('skills.card2.tags').split('|').map(badge => (
-                <span key={badge} className="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[10px] font-medium text-[var(--muted)] whitespace-nowrap">
-                  {badge}
-                </span>
-              ))}
-            </div>
-          </div>
-
+          ))}
         </div>
       </div>
     </section>
@@ -747,7 +720,7 @@ export function AboutSection() {
               <img src="/profile.png" alt="Sausan Aulia Fatiha, S.Tr.Keb., Bdn" className="w-24 h-24 rounded-full object-cover object-top border-[3px] border-[var(--card-border)] bg-[var(--card-bg)] shrink-0 shadow-lg" />
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <h3 className="text-xl md:text-2xl font-bold tracking-wide">SAUSAN AULIA FATIHA, S.TR.KEB., BDN</h3>
+                  <h3 className="text-xl md:text-2xl font-bold tracking-wide">SAUSAN AULIA FATIHA, S.Tr.Keb., Bdn</h3>
                   <svg width="20" height="20" viewBox="0 0 24 24" className="text-emerald-500 fill-current">
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
                   </svg>
@@ -804,6 +777,14 @@ export function AboutSection() {
                   <div>
                     <p className="text-sm font-bold">{t('about.current.3.title')}</p>
                     <p className="text-xs text-[var(--muted)]">{t('about.current.3.sub')}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] flex items-center justify-center shrink-0 text-[var(--muted)] shadow-sm">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M12 8v7M8.5 11.5h7"></path></svg>
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold max-w-[300px] leading-snug">{t('about.current.4.title')}</p>
                   </div>
                 </div>
               </div>

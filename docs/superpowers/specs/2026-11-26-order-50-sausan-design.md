@@ -38,3 +38,11 @@ bidang praktik, tagline kontak, daftar halaman Portofolio, dan seluruh terjemaha
 - Foto baru: Waras Wiris, Wonosari, Karangpandan, Nogosari. PDF menjadi 15 halaman.
 - Belum ada: berkas Sertifikat Kompetensi Bidan.
 - Foto menggendong bayi di folder Karangpandan bertanggal EXIF 3 Nov 2022 (di luar April — Mei 2023); perlu konfirmasi.
+
+## Revisi klien (27 Nov 2026)
+- Gelar harus ditulis "S.Tr.Keb., Bdn" (tidak dikapitalkan), termasuk di kaki halaman PDF dan kartu Tentang.
+- Deskripsi 9 tempat praktik diganti dengan teks kiriman klien; subjudul, tag, dan daftar portofolio disesuaikan (buatan pembuat situs).
+- Bidang fokus ke-4: "Pelayanan Kesehatan Kerja dan Kegawatdaruratan Medis".
+- Kemampuan teknis diganti 3 kelompok kiriman klien; perangkat lunak dari CV dipertahankan sebagai satu baris. PDF 16 halaman.
+- Berbeda dari CV: infus, EKG, dan perawatan luka kini juga ditulis di Puskesmas Ngargoyoso (CV: hanya RSUD Wonosari);
+  "Pemeriksaan Fisik" dan "Pencegahan dan Pengendalian Infeksi" tidak ada di CV; APN dan KB tidak lagi disebut di deskripsi praktik.
