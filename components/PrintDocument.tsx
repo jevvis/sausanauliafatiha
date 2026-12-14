@@ -364,30 +364,17 @@ export default function PrintDocument() {
       <Page n={orgPage + 3} tone="paper">
         <div style={{ position: 'relative' }}>
           <Head tone="paper" label={t('awards.label')} title={t('awards.title')} sub={t('awards.sub')} />
-          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${cfg.sertifikatGambar}, 1fr)`, gap: '7mm', marginTop: '9mm' }}>
-            {list(cfg.sertifikatGambar).map((i) => (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6mm 9mm', marginTop: '7mm' }}>
+            {list(cfg.sertifikat).map((i) => (
               <div key={i}>
-                <div style={{ background: '#fff', padding: '2mm', transform: `rotate(${[-1.2, 0.9, -0.8, 1.1][i - 1]}deg)`, boxShadow: '0 3mm 7mm rgba(0,0,0,.18)' }}>
-                  <Photo src={`/galeri/cert-${i}.jpg`} w="100%" h="55mm" fit="contain" />
+                <div style={{ background: '#fff', padding: '2mm', boxShadow: '0 3mm 7mm rgba(0,0,0,.18)' }}>
+                  <Photo src={`/galeri/cert-${i}.jpg`} w="100%" h="47mm" fit="contain" />
                 </div>
-                <p style={{ fontSize: 6.8, letterSpacing: '0.18em', fontWeight: 800, color: G, marginTop: 11 }}>{[t(`award.${i}.cat`), t(`award.${i}.year`)].filter(Boolean).join(' · ')}</p>
-                <h3 style={{ fontFamily: OSW, fontSize: '13pt', fontWeight: 700, lineHeight: 1.14, textTransform: 'uppercase', marginTop: 5 }}>{t(`award.${i}.title`)}</h3>
-                <p style={{ fontSize: '8.4pt', fontWeight: 700, color: MUTED, marginTop: 4 }}>{t(`award.${i}.issuer`)}</p>
-                <p style={{ fontSize: '8.2pt', lineHeight: 1.48, color: '#222', marginTop: 4 }}>{t(`award.${i}.desc`)}</p>
+                <p style={{ fontSize: 6.8, letterSpacing: '0.18em', fontWeight: 800, color: G, marginTop: 7 }}>{[t(`award.${i}.cat`), t(`award.${i}.year`)].filter(Boolean).join(' · ')}</p>
+                <h3 style={{ fontFamily: OSW, fontSize: '11.5pt', fontWeight: 700, lineHeight: 1.14, textTransform: 'uppercase', marginTop: 3 }}>{t(`award.${i}.title`)}</h3>
+                <p style={{ fontSize: '7.8pt', fontWeight: 700, color: MUTED, marginTop: 2 }}>{t(`award.${i}.issuer`)}</p>
               </div>
             ))}
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${cfg.sertifikat - cfg.sertifikatGambar}, 1fr)`, gap: '9mm', marginTop: '10mm' }}>
-            {list(cfg.sertifikat - cfg.sertifikatGambar).map((k) => {
-              const i = cfg.sertifikatGambar + k
-              return (
-                <div key={i} style={{ background: k === 1 ? EM : INK, color: k === 1 ? INK : '#fff', borderRadius: '5mm', padding: '5mm 6mm', minHeight: '33mm' }}>
-                  <p style={{ fontSize: 6.8, letterSpacing: '0.18em', fontWeight: 800, color: k === 1 ? INK : EMB }}>{[t(`award.${i}.cat`), t(`award.${i}.year`)].filter(Boolean).join(' · ')}</p>
-                  <h3 style={{ fontFamily: OSW, fontSize: '14pt', fontWeight: 700, lineHeight: 1.12, textTransform: 'uppercase', marginTop: 6 }}>{t(`award.${i}.title`)}</h3>
-                  <p style={{ fontSize: '8.4pt', lineHeight: 1.45, marginTop: 5, color: k === 1 ? INK : '#d4d4d4' }}>{t(`award.${i}.desc`)}</p>
-                </div>
-              )
-            })}
           </div>
         </div>
       </Page>

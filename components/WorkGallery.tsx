@@ -299,7 +299,7 @@ export function ProjectGallery() {
       prefix="proj"
       sectionId="community"
       showCta={false}
-      imageSets={[2, 0].map((count, i) => Array.from({ length: count }, (_, m) => `/galeri/proj-${i + 1}-${m + 1}.jpg`))}
+      imageSets={[2, 1].map((count, i) => Array.from({ length: count }, (_, m) => `/galeri/proj-${i + 1}-${m + 1}.jpg`))}
     />
   )
 }

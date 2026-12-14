@@ -15,7 +15,7 @@
     "ipk": "4.00",
     "medal": "3.76",
     "org": "9",
-    "toefl": "5"
+    "toefl": "6"
   },
   "pendidikan": [
     [
@@ -65,9 +65,9 @@
   ],
   "prestasi": [
     2,
-    0
+    1
   ],
-  "sertifikatGambar": 4,
+  "sertifikatGambar": 6,
   "sertifikat": 6,
   "kemampuanPersonal": 6,
   "bidangPraktik": 3
